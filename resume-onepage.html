@@ -214,8 +214,8 @@
       </div>
       <div class="entry-subtitle">Rowe Casa Organics &nbsp;·&nbsp; Hooks, TX</div>
       <ul>
-        <li>Top contributor on a three-developer team building a <strong>Kotlin warehouse scanner app</strong> that replaces the ERP vendor's stock app on Honeywell handhelds, cutting the time to pick an order from <strong>7–10 minutes to 1–2</strong>.</li>
-        <li>Designed and built <strong>batch picking</strong>, a workflow the ERP lacked: combines many sales orders into one walk, sorts items into cart bins by order, and reserves stock in DEACOM.</li>
+        <li>Lead contributor (~70% of commits) on a three-developer <strong>Kotlin warehouse app</strong> running on about 30 handheld scanners, cutting the time to pick an order from <strong>7–10 minutes to 1–2</strong>.</li>
+        <li>Designed and built <strong>batch picking</strong> for sales orders and production jobs, a workflow the ERP lacked, with crash recovery that prevents duplicate postings.</li>
         <li>Architected <strong>Orbit AI</strong>, a self-hosted multi-tenant Claude Code platform with per-user isolation, automatic file locking, and encrypted tokens.</li>
         <li>Built a <strong>12-dashboard analytics platform</strong> over a Cloudflare Worker API backend with KV caching and cron-based ETL pulling live data from two Shopify stores; now a primary metrics resource for C-Suite leadership.</li>
         <li>Architecting a <strong>demand forecasting platform</strong> on Azure Data Factory, Azure SQL, and the Nixtla ML stack (StatsForecast, LightGBM, HierarchicalForecast) with multi-channel integration from Shopify, Amazon SP-API, and DEACOM ERP.</li>
@@ -243,8 +243,8 @@
     <div class="section-title">Selected Projects <a class="section-link" href="https://hayden-howell-portfolio.web.app">hayden-howell-portfolio.web.app</a></div>
 
     <div class="project-entry">
-      <span class="project-name">Warehouse Scanner App:</span> <span class="project-desc">Native Android front end for DEACOM ERP covering picking, reserving, moving and shipping. Multi-module design with GS1 barcode parsing, a typed ERP client, and task logic tested without hardware.</span>
-      <span class="project-tech">Kotlin, Jetpack Compose, Honeywell CT45/CT47, Gradle, Maestro, GitHub Actions, Intune</span>
+      <span class="project-name">Warehouse Scanner App:</span> <span class="project-desc">Native Android front end for DEACOM ERP. Built most of the ERP client and the first automated release pipeline (tag, test, sign, deploy), in a codebase with 3,300+ automated tests.</span>
+      <span class="project-tech">Kotlin, Jetpack Compose, Honeywell CT45/CT47, Gradle, JUnit, GitHub Actions, Intune</span>
     </div>
 
     <div class="project-entry">

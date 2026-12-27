@@ -171,7 +171,7 @@ const experiences = [
     iconBg: "#E6DEDD",
     date: "Aug 2025 - Present",
     points: [
-      "Top contributor on a three-developer team building a Kotlin warehouse scanner app that replaces the ERP vendor's stock app on Honeywell handhelds, cutting the time to pick an order from 7–10 minutes to 1–2. Designed and built batch picking, which combines many orders into one walk and sorts them into cart bins.",
+      "Lead contributor (~70% of commits) on a three-developer Kotlin warehouse app running on about 30 handheld scanners, cutting the time to pick an order from 7–10 minutes to 1–2. Designed and built batch picking for sales orders and production jobs, with crash recovery that prevents duplicate postings.",
       "Architected Orbit AI, a self-hosted multi-tenant Claude Code platform our IT team uses to collaborate on projects, with per-user isolation and automatic file locking.",
       "Built a 12-dashboard Shopify analytics platform with a Cloudflare Worker backend, KV caching, and automated ETL. Now one of the primary metrics resources for C-Suite leadership.",
       "Built cron-based data pipelines that fetch, transform, and cache order/fulfillment/shipping data every 6 hours with 30-minute incremental refreshes and nightly historical backfills.",
@@ -252,11 +252,11 @@ const projects = [
   {
     name: "Warehouse Management Scanner App",
     description:
-      "Native Android app for warehouse scanners, that cut the time to pick an order from 7–10 minutes to 1–2. I designed and built its batch picking, which combines many orders into one walk.",
+      "Native Android app for warehouse scanners, that cut the time to pick an order from 7–10 minutes to 1–2. I designed and built its batch picking, which combines many orders into one walk and survives a crash without posting anything twice.",
     detailedDescription:
-      "A Kotlin and Jetpack Compose app for Honeywell handheld scanners at Rowe Casa Organics. The ERP stays in place. This is a new front end for the people picking, reserving, moving and shipping stock.\n\nI am the most active contributor on a team of three developers. I own batch picking and order reservation, and I also work on order audit, inventory lookup, lot status and performance.\n\nKey highlights:\n\n• Picking an order went from 7–10 minutes with the old app to 1–2 minutes.\n\n• Batch picking, designed from scratch because the ERP had no equivalent. A picker scans several sales orders, the app totals the items they share, and the picker collects everything in one walk.\n\n• Pick, then sort. At the cart, the app gives each order its own bin and tells the picker what goes where. Extra carts are supported when a batch outgrows the first one.\n\n• Built for real floor conditions. Scans are handled locally first, slow ERP calls run in order behind a watchdog, and an interrupted batch can be picked back up.\n\n• Clear answers for the operator. Short stock, locked orders and wrong scans produce a plain message about that order without losing the rest of the batch.\n\n• Tested without hardware. Each task's logic is plain Kotlin that runs against a scripted ERP connection, backed by automated walks through the app's screens.\n\n• Safe by default. The app starts in the test environment, marks production clearly, and refuses to connect if the server does not match the environment selected.",
+      "A Kotlin and Jetpack Compose app for Honeywell handheld scanners at Rowe Casa Organics. The ERP stays in place. This is a new front end for the people picking, reserving, moving and shipping stock.\n\nI am the lead contributor on a team of three developers, with about 70% of the commits. The app runs on about 30 scanners.\n\nKey highlights:\n\n• Faster picking. An order went from 7–10 minutes with the old app to 1–2 minutes.\n\n• Sales order batch picking. I designed it from scratch because the ERP had no equivalent. The app totals the items several orders share, and the picker collects everything in one walk. They can drop items straight into each order's cart bin, or pick everything first and sort at the cart.\n\n• Crash-safe saving. Every save is written to a journal on the device before it is sent. If a scanner dies mid-batch, the picker can resume, and an order with an unknown result is never sent a second time.\n\n• Job batch picking. The same idea for production: materials for up to 26 jobs are combined into one walk, with one bin per job.\n\n• ERP client. I wrote most of the client that signs in to DEACOM, reads orders, lots and stock, and posts work back.\n\n• Speed. Scans check local data first, lot lookups are shared, and slow ERP calls run in order behind a watchdog.\n\n• Release pipeline. I built the first version: tagging a release runs the tests, signs the app and sends it to the scanners through Intune.\n\n• Tested without hardware. Task logic is plain Kotlin that runs against a scripted ERP connection. The team's codebase has more than 3,300 automated tests.",
     dataIntegration:
-      "Scanner input: a Honeywell adapter feeds a scan queue that decodes GS1 barcodes into part, lot and quantity.\n\nLogic: one controller per warehouse task, kept separate from the Android UI so it can be unit tested.\n\nERP: a typed protocol client reads orders, lots and stock from DEACOM and posts reservations back to it.\n\nRelease: GitHub Actions builds, tests and signs the app, and Microsoft Intune delivers it to the scanners.",
+      "Scanner input: barcode scans arrive as part, lot and quantity.\n\nLogic: one controller per warehouse task, kept separate from the Android UI so it can be unit tested.\n\nERP: a typed protocol client reads orders, lots and stock from DEACOM and posts reservations back to it.\n\nRelease: GitHub Actions builds, tests and signs the app, and Microsoft Intune delivers it to the scanners.",
     tags: [
       { name: "kotlin", color: "blue-text-gradient" },
       { name: "android", color: "green-text-gradient" },
@@ -264,8 +264,8 @@ const projects = [
     ],
     techStack: [
       "Kotlin", "Jetpack Compose", "Android 13", "Gradle (multi-module)",
-      "Honeywell CT45 / CT47", "GS1 Barcodes", "DEACOM ERP",
-      "Maestro UI Tests", "GitHub Actions", "Microsoft Intune",
+      "Honeywell CT45 / CT47", "DEACOM ERP",
+      "JUnit", "GitHub Actions", "Microsoft Intune",
     ],
     image: wmscover,
     galleryTitle: "Illustrations",
