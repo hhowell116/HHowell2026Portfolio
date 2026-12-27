@@ -165,13 +165,13 @@ const tools = [
 
 const experiences = [
   {
-    title: "IT Specialist",
+    title: "Software Developer",
     company_name: "Rowe Casa Organics",
     icon: rcologo,
     iconBg: "#E6DEDD",
     date: "Aug 2025 - Present",
     points: [
-      "Top contributor on a three-developer team building a Kotlin warehouse scanner app that replaces the ERP vendor's stock app on Honeywell handhelds. Designed and built batch picking, which combines many orders into one walk and sorts them into cart bins.",
+      "Top contributor on a three-developer team building a Kotlin warehouse scanner app that replaces the ERP vendor's stock app on Honeywell handhelds, cutting the time to pick an order from 7–10 minutes to 1–2. Designed and built batch picking, which combines many orders into one walk and sorts them into cart bins.",
       "Architected Orbit AI, a self-hosted multi-tenant Claude Code platform our IT team uses to collaborate on projects, with per-user isolation and automatic file locking.",
       "Built a 12-dashboard Shopify analytics platform with a Cloudflare Worker backend, KV caching, and automated ETL. Now one of the primary metrics resources for C-Suite leadership.",
       "Built cron-based data pipelines that fetch, transform, and cache order/fulfillment/shipping data every 6 hours with 30-minute incremental refreshes and nightly historical backfills.",
@@ -252,9 +252,9 @@ const projects = [
   {
     name: "Warehouse Management Scanner App",
     description:
-      "Native Android app for warehouse scanners, built to replace the ERP vendor's stock app. I designed and built batch picking, which combines many orders into one walk and sorts them into cart bins.",
+      "Native Android app for warehouse scanners, that cut the time to pick an order from 7–10 minutes to 1–2. I designed and built its batch picking, which combines many orders into one walk.",
     detailedDescription:
-      "A Kotlin and Jetpack Compose app for Honeywell handheld scanners at Rowe Casa Organics. The ERP stays in place. This is a new front end for the people picking, reserving, moving and shipping stock.\n\nI am the most active contributor on a team of three developers. I own batch picking and order reservation, and I also work on order audit, inventory lookup, lot status and performance.\n\nKey highlights:\n\n• Batch picking, designed from scratch because the ERP had no equivalent. A picker scans several sales orders, the app totals the items they share, and the picker collects everything in one walk.\n\n• Pick, then sort. At the cart, the app gives each order its own bin and tells the picker what goes where. Extra carts are supported when a batch outgrows the first one.\n\n• Built for real floor conditions. Scans are handled locally first, slow ERP calls run in order behind a watchdog, and an interrupted batch can be picked back up.\n\n• Clear answers for the operator. Short stock, locked orders and wrong scans produce a plain message about that order without losing the rest of the batch.\n\n• Tested without hardware. Each task's logic is plain Kotlin that runs against a scripted ERP connection, backed by automated walks through the app's screens.\n\n• Safe by default. The app starts in the test environment, marks production clearly, and refuses to connect if the server does not match the environment selected.",
+      "A Kotlin and Jetpack Compose app for Honeywell handheld scanners at Rowe Casa Organics. The ERP stays in place. This is a new front end for the people picking, reserving, moving and shipping stock.\n\nI am the most active contributor on a team of three developers. I own batch picking and order reservation, and I also work on order audit, inventory lookup, lot status and performance.\n\nKey highlights:\n\n• Picking an order went from 7–10 minutes with the old app to 1–2 minutes.\n\n• Batch picking, designed from scratch because the ERP had no equivalent. A picker scans several sales orders, the app totals the items they share, and the picker collects everything in one walk.\n\n• Pick, then sort. At the cart, the app gives each order its own bin and tells the picker what goes where. Extra carts are supported when a batch outgrows the first one.\n\n• Built for real floor conditions. Scans are handled locally first, slow ERP calls run in order behind a watchdog, and an interrupted batch can be picked back up.\n\n• Clear answers for the operator. Short stock, locked orders and wrong scans produce a plain message about that order without losing the rest of the batch.\n\n• Tested without hardware. Each task's logic is plain Kotlin that runs against a scripted ERP connection, backed by automated walks through the app's screens.\n\n• Safe by default. The app starts in the test environment, marks production clearly, and refuses to connect if the server does not match the environment selected.",
     dataIntegration:
       "Scanner input: a Honeywell adapter feeds a scan queue that decodes GS1 barcodes into part, lot and quantity.\n\nLogic: one controller per warehouse task, kept separate from the Android UI so it can be unit tested.\n\nERP: a typed protocol client reads orders, lots and stock from DEACOM and posts reservations back to it.\n\nRelease: GitHub Actions builds, tests and signs the app, and Microsoft Intune delivers it to the scanners.",
     tags: [
