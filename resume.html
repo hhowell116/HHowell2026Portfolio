@@ -183,6 +183,9 @@
     justify-content: space-between;
     align-items: baseline;
   }
+  .skill-row { margin-bottom: 3px; }
+  @page { margin: 0.5in 0; }
+  @media print { .page { padding: 0 0.6in; min-height: 0; } .entry, .project-entry { break-inside: avoid; } .section-title { break-after: avoid; } }
 </style>
 </head>
 <body>
@@ -205,7 +208,18 @@
   <!-- Summary -->
   <div class="section">
     <div class="section-title">Summary</div>
-    <p>Software developer with a Computer Science degree who builds the tools a business runs on. Top contributor on a Kotlin warehouse scanner app integrated with DEACOM ERP, and designer of its batch picking workflow. Architected Orbit AI, a multi-tenant team-based Claude Code platform. Built a 12-dashboard operations platform pulling live Shopify data through a Cloudflare Worker backend. Also manage day-to-day IT operations including Microsoft 365, Intune MDM, UniFi networking, and ThreatLocker.</p>
+    <p>Software developer focused on ERP integration and warehouse systems. Lead contributor on a Kotlin scanner app for DEACOM ERP that cut order picking from 7–10 minutes to 1–2. Also builds API integrations, data pipelines and AI tools for operations, shipping and leadership teams.</p>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="section-title">Technical Skills</div>
+    <div class="skill-row"><span class="skill-label">ERP &amp; Business Systems:</span> <span class="skill-items">DEACOM ERP, Warehouse Management Systems (WMS), Inventory, Sales Orders, Production Jobs, Order Fulfillment, Barcode Scanning, Shopify</span></div>
+    <div class="skill-row"><span class="skill-label">Languages:</span> <span class="skill-items">Kotlin, Python, SQL, JavaScript, TypeScript, HTML, CSS</span></div>
+    <div class="skill-row"><span class="skill-label">Integration &amp; Data:</span> <span class="skill-items">REST APIs, ETL Pipelines, Azure Data Factory, Azure SQL, Cloudflare Workers, Firebase / Firestore, SQLite, Power BI, Pandas</span></div>
+    <div class="skill-row"><span class="skill-label">Apps &amp; DevOps:</span> <span class="skill-items">Android (Jetpack Compose), React, Node.js, Electron, Git, GitHub Actions, Docker, JUnit</span></div>
+    <div class="skill-row"><span class="skill-label">AI Development:</span> <span class="skill-items">Claude API, Claude Code, Multi-Agent Workflows</span></div>
+    <div class="skill-row"><span class="skill-label">IT &amp; Identity:</span> <span class="skill-items">Microsoft 365, Entra ID, Active Directory, Intune, UniFi, ThreatLocker</span></div>
   </div>
 
   <!-- Experience -->
@@ -220,15 +234,14 @@
       <div class="entry-subtitle">Rowe Casa Organics &nbsp;·&nbsp; Full-time</div>
       <div class="entry-location">Hooks, TX &nbsp;·&nbsp; On-site</div>
       <ul>
-        <li>Lead contributor (~70% of commits) on a three-developer <strong>Kotlin warehouse app</strong> running on about 30 handheld scanners, cutting the time to pick an order from <strong>7–10 minutes to 1–2</strong>.</li>
+        <li>Lead contributor (~70% of commits) on a three-developer <strong>Kotlin warehouse app for DEACOM ERP</strong>, used on about 30 handheld scanners. Cut the time to pick an order from <strong>7–10 minutes to 1–2</strong>.</li>
         <li>Designed and built <strong>batch picking</strong> for sales orders and production jobs, a workflow the ERP lacked, with crash recovery that prevents duplicate postings.</li>
-        <li>Architected Orbit AI, a self-hosted multi-tenant Claude Code platform our IT team uses to collaborate on projects, with per-user isolation and automatic file locking.</li>
-        <li>Built a 12-dashboard analytics platform pulling live data from two Shopify stores through a Cloudflare Worker API backend with KV response caching, cursor-based pagination, and automated ETL. Now one of the primary metrics resources for C-Suite leadership.</li>
-        <li>Built data pipelines that fetch, transform, and cache order, fulfillment, and shipping data every 6 hours with 30-minute incremental refreshes and nightly backfills.</li>
-        <li>Architecting a demand forecasting platform using Azure Data Factory, Azure SQL, and Nixtla ML with multi-channel integration from Shopify, Amazon SP-API, and DEACOM ERP.</li>
-        <li>Supported company-wide DEACOM ERP rollout. Configured workflows, deployed Intune-managed barcode scanners, and trained departments.</li>
-        <li>Completed Google Workspace to Microsoft 365 migration with Active Directory provisioning, Exchange Online, Entra ID, and conditional access policies.</li>
-        <li>Managed day-to-day IT operations including ticketing, UniFi networking, ThreatLocker, SuperOps RMM, and Intune MDM across iPads, scanners, and endpoints.</li>
+        <li>Supported the company-wide <strong>DEACOM ERP rollout</strong>: configured department workflows, deployed Intune-managed barcode scanners and trained end users.</li>
+        <li>Built a <strong>12-dashboard analytics platform</strong> on live data from two Shopify stores, using a Cloudflare Worker API and scheduled ETL. Now a primary metrics resource for C-Suite leadership.</li>
+        <li>Built data pipelines that refresh order, fulfillment and shipping data every 30 minutes, with full refreshes every 6 hours and nightly backfills.</li>
+        <li>Building a <strong>demand forecasting platform</strong> (in progress) on Azure Data Factory, Azure SQL and Nixtla machine learning, designed to combine Shopify, Amazon and DEACOM ERP data.</li>
+        <li>Architected <strong>Orbit AI</strong>, a self-hosted Claude Code platform the IT team uses to work on shared projects, with per-user isolation and automatic file locking.</li>
+        <li>Completed the company's <strong>Google Workspace to Microsoft 365 migration</strong> and manage daily IT operations, including Intune, networking and endpoint security.</li>
       </ul>
     </div>
 
@@ -265,7 +278,7 @@
 
   <!-- Projects -->
   <div class="section">
-    <div class="section-title">Projects <a class="section-link" href="https://hayden-howell-portfolio.web.app">hayden-howell-portfolio.web.app</a></div>
+    <div class="section-title">Projects</div>
 
     <div class="project-entry">
       <span class="project-name">Warehouse Scanner App:</span> <span class="project-desc">Native Android front end for DEACOM ERP. Built most of the ERP client and the first automated release pipeline (tag, test, sign, deploy), in a codebase with 3,300+ automated tests.</span>
@@ -273,54 +286,28 @@
     </div>
 
     <div class="project-entry">
-      <span class="project-name">Orbit AI:</span> <span class="project-desc">Multi-tenant team-based AI coding platform with browser-based Claude Code terminal, automatic file locking, real-time SSE activity, per-user encryption, and team rules synced to CLAUDE.md.</span><br>
-      <span class="project-tech">Bun, Hono, SQLite, React 19, Vite, Tailwind, xterm.js, node-pty, Tauri, Cloudflare Tunnel, Firebase Auth</span>
+      <span class="project-name">Orbit AI:</span> <span class="project-desc">Multi-tenant AI coding platform with browser terminals, file locking, live activity feeds and encrypted per-user tokens.</span>
+      <span class="project-tech">Bun, Hono, SQLite, React, xterm.js, Cloudflare Tunnel, Firebase Auth</span>
     </div>
 
     <div class="project-entry">
-      <span class="project-name">Forecasting Solution (In Progress):</span> <span class="project-desc">Custom demand forecasting platform with Azure Data Factory ETL, Azure SQL warehouse, and Nixtla ML. Multi-channel integration from Shopify, Amazon SP-API, and on-premises ERP.</span><br>
-      <span class="project-tech">Azure SQL, Azure Data Factory, Python, StatsForecast, LightGBM, Power BI</span>
+      <span class="project-name">HQ OS:</span> <span class="project-desc">Windows desktop command center for running projects with AI agents, with a 3D map of project notes and one place for chat and tasks.</span>
+      <span class="project-tech">Electron, JavaScript, Node.js, Claude Code</span>
     </div>
 
     <div class="project-entry">
-      <span class="project-name">Operations Analytics Dashboard:</span> <span class="project-desc">12-dashboard platform with Cloudflare Worker API backend, KV caching, and cron-based ETL processing live data from two Shopify stores.</span><br>
-      <span class="project-tech">JavaScript, Python, Cloudflare Workers/KV, Shopify REST API, Chart.js, Firebase, SQL</span>
+      <span class="project-name">Operations Analytics Dashboard:</span> <span class="project-desc">12 dashboards over a Cloudflare Worker API with caching and scheduled ETL.</span>
+      <span class="project-tech">JavaScript, Python, Cloudflare Workers/KV, Shopify REST API, Chart.js, Firebase</span>
     </div>
 
     <div class="project-entry">
-      <span class="project-name">HR Admin &amp; TV Display System:</span> <span class="project-desc">Monorepo admin dashboard with real-time Firestore sync to Airtame-connected TV displays for employee recognition. Deployed on every facility TV.</span><br>
-      <span class="project-tech">React, TypeScript, Firebase, Cloud Functions, Firestore</span>
+      <span class="project-name">Demand Forecasting (In Progress):</span> <span class="project-desc">Azure Data Factory ETL into an Azure SQL warehouse, with Nixtla machine learning models on top.</span>
+      <span class="project-tech">Python, Azure SQL, Azure Data Factory, StatsForecast, LightGBM, Power BI</span>
     </div>
-  </div>
 
-  <!-- Skills -->
-  <div class="section">
-    <div class="section-title">Technical Skills</div>
-    <div class="skills-grid">
-      <div class="skill-category">
-        <span class="skill-label">Languages:</span>
-        <span class="skill-items">Kotlin, Python, SQL, JavaScript, TypeScript, HTML, CSS</span>
-      </div>
-      <div class="skill-category">
-        <span class="skill-label">Data Engineering:</span>
-        <span class="skill-items">ETL Pipelines, Azure Data Factory, Azure SQL, Cloudflare Workers/KV, Cron Scheduling, API Integration, Power BI, Chart.js, Pandas</span>
-      </div>
-      <div class="skill-category">
-        <span class="skill-label">Cloud &amp; Backend:</span>
-        <span class="skill-items">Bun, Hono, Node.js, SQLite, Azure (SQL, Data Factory, Functions, Key Vault), Firebase, Firestore, Cloudflare (Workers, KV, Tunnel), WebSocket, SSE</span>
-      </div>
-      <div class="skill-category">
-        <span class="skill-label">IT Infrastructure:</span>
-        <span class="skill-items">Microsoft 365, Active Directory, Entra ID, Intune MDM, UniFi Networking, ThreatLocker, SuperOps RMM, DEACOM ERP, systemd</span>
-      </div>
-      <div class="skill-category">
-        <span class="skill-label">Tools &amp; DevOps:</span>
-        <span class="skill-items">Git, GitHub, GitHub Actions, Docker, React, Vite, Tauri v2, xterm.js, node-pty, Jira, HubSpot</span>
-      </div>
-      <div class="skill-category">
-        <span class="skill-label">AI &amp; Security:</span>
-        <span class="skill-items">Claude Code CLI, Anthropic API, Prompt Caching, Multi-Agent Orchestration, AES-256-GCM, JWT (jose), HMAC Key Derivation, Firebase OAuth</span>
-      </div>
+    <div class="project-entry">
+      <span class="project-name">Bible Reading App:</span> <span class="project-desc">Personal web app with realistic page turns, offline reading of opened chapters, synced notes and AI answers about any verse, behind sign-in and usage limits.</span>
+      <span class="project-tech">JavaScript, PWA, Firebase Cloud Functions, Firestore, Claude API</span>
     </div>
   </div>
 
