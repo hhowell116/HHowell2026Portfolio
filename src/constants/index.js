@@ -59,9 +59,9 @@ import {
   hqoshq,
   hqostower,
   hqosfloor,
-  turnfoldcover,
-  turnfoldphone,
-  turnfoldduo,
+  kindledcover,
+  kindledphone,
+  kindledduo,
   gifwidgetcover,
   python,
   sqlicon,
@@ -402,11 +402,11 @@ const projects = [
     liveDemo: "",
   },
   {
-    name: "Turnfold",
+    name: "Kindled Bible",
     description:
       "Bible reading app with pages that turn like paper. Pick any verse and ask Claude about it, take notes, and reread chapters offline, on a phone or an unfolded foldable.",
     detailedDescription:
-      "A Bible reading app I built and use on my own iPhone. It runs as a web app added to the Home Screen, so there is nothing to install from a store.\n\nKey highlights:\n\n• Pages that turn like paper. Drag a corner and the page folds under your finger with the next one showing beneath. I built it without a page-turn library.\n\n• Ask Claude. Pick verses or single words and ask a question. Answers stream in and can be saved as notes. The AI key stays on the server, behind sign-in, usage limits and a spending stop.\n\n• Fits the screen. One page on a phone, two facing pages on an unfolded foldable, or whole chapters that scroll.\n\n• Keeps working offline. Three complete translations are built in, and every chapter you open is kept on the device. Your place, highlights, notes and chapters read are saved on the device first, then synced to a private account.\n\n• Respects licensing. A licensed translation is available after sign-in, and its text is never sent to the AI.\n\n• Fast search. Type a reference like \"jn 3 16\" or any words.",
+      "A Bible reading app I built and use on my own iPhone. It runs as a web app added to the Home Screen, so there is nothing to install from a store.\n\nKey highlights:\n\n• Pages that turn like paper. Drag a corner and the page folds under your finger with the next one showing beneath. I built it without a page-turn library.\n\n• Ask Claude. Pick verses or single words and ask a question. Answers stream in and can be saved as notes. The AI key stays on the server, behind sign-in.\n\n• Fits the screen. One page on a phone, two facing pages on an unfolded foldable, or whole chapters that scroll.\n\n• Keeps working offline. Three complete translations are built in, and every chapter you open is kept on the device. Your place, highlights, notes and chapters read are saved on the device first, then synced to a private account.\n\n• Respects licensing. A licensed translation is available after sign-in, and its text is never sent to the AI.\n\n• Fast search. Type a reference like \"jn 3 16\" or any words.",
     dataIntegration:
       "Reader: plain JavaScript with a service worker for offline use.\n\nBackend: Firebase Cloud Functions call Claude and a licensed Bible API, so no keys reach the device.\n\nSync: Firestore, where each person can only read and write their own data.\n\nChecks: automated tests cover the Bible data and the backend, and browser checks run through the app's screens.",
     tags: [
@@ -415,10 +415,10 @@ const projects = [
       { name: "firebase", color: "pink-text-gradient" },
     ],
     techStack: ["JavaScript", "PWA", "Service Worker", "Firebase Cloud Functions", "Firestore", "Google Sign-In", "Claude API", "SQLite", "Node.js"],
-    image: turnfoldcover,
+    image: kindledcover,
     images: [
-      { src: turnfoldphone, caption: "Home, page turn, verse selection and Ask Claude. The answer shown is a sample." },
-      { src: turnfoldduo, caption: "On an unfolded foldable: two facing pages, or the passage beside Ask Claude." },
+      { src: kindledphone, caption: "Home, page turn, verse selection and Ask Claude. The answer shown is a sample." },
+      { src: kindledduo, caption: "On an unfolded foldable: two facing pages, or the passage beside Ask Claude." },
     ],
     source_code_link: "",
     videoUrl: "",

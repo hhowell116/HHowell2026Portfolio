@@ -6,6 +6,12 @@ import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 
+const profiles = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/hhowell4" },
+  { name: "GitHub", href: "https://github.com/hhowell116" },
+  { name: "Resume", href: "/Hayden_Howell_Resume.pdf" },
+];
+
 const Contact = () => {
   const formRef = useRef();
   const [form, setForm] = useState({
@@ -77,6 +83,20 @@ const Contact = () => {
       >
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
+
+        <div className='mt-6 flex flex-wrap gap-3'>
+          {profiles.map(({ name, href }) => (
+            <a
+              key={name}
+              href={href}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='bg-tertiary py-2 px-5 rounded-xl text-white font-medium hover:text-secondary'
+            >
+              {name}
+            </a>
+          ))}
+        </div>
 
         <form
           ref={formRef}

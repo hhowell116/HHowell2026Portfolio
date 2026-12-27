@@ -69,9 +69,9 @@ import hqoshome from "./hqos-home.jpg";
 import hqoshq from "./hqos-hq.jpg";
 import hqostower from "./hqos-tower.jpg";
 import hqosfloor from "./hqos-floor.jpg";
-import turnfoldcover from "./turnfold-cover.jpg";
-import turnfoldphone from "./turnfold-phone.jpg";
-import turnfoldduo from "./turnfold-duo.jpg";
+import kindledcover from "./kindled-cover.jpg";
+import kindledphone from "./kindled-phone.jpg";
+import kindledduo from "./kindled-duo.jpg";
 import gifwidgetcover from "./gifwidget-cover.svg";
 import bhglogo from "./betterhomesnadgardens.png";
 
@@ -140,9 +140,9 @@ export {
   hqoshq,
   hqostower,
   hqosfloor,
-  turnfoldcover,
-  turnfoldphone,
-  turnfoldduo,
+  kindledcover,
+  kindledphone,
+  kindledduo,
   gifwidgetcover,
   python,
   sqlicon,
