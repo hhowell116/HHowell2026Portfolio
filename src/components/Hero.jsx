@@ -2,11 +2,8 @@ import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 // import { ComputersCanvas } from "./canvas";
-import DevFlow from "./canvas/DevFlow";
 import SmartWarehouse from "./canvas/SmartWarehouse";
 
-// Preview only: add ?hero=flow to compare with the terminal animation.
-const showFlow = new URLSearchParams(window.location.search).get("hero") === "flow";
 
 const Hero = () => {
   return (
@@ -32,7 +29,7 @@ const Hero = () => {
 
       {/* <ComputersCanvas /> */}
       <div className='absolute left-0 right-0 top-[325px] bottom-0 sm:left-0 sm:right-0 sm:top-[180px] sm:bottom-[-80px]'>
-        {showFlow ? <DevFlow /> : <SmartWarehouse />}
+        <SmartWarehouse />
       </div>
     </section>
   );
