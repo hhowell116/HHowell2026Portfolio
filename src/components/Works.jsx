@@ -17,6 +17,7 @@ const ProjectCard = ({
   image,
   source_code_link,
   inProgress,
+  demoData,
   imageContain,
   onClick,
 }) => {
@@ -42,6 +43,14 @@ const ProjectCard = ({
             <div className='absolute top-3 left-3 z-10'>
               <span className='px-3 py-1 bg-[#915EFF] text-white text-[12px] font-bold rounded-full tracking-wider uppercase'>
                 In Progress
+              </span>
+            </div>
+          )}
+
+          {demoData && (
+            <div className='absolute top-1.5 left-1.5 sm:top-3 sm:left-3 z-10'>
+              <span className='px-2 sm:px-3 py-1 bg-[#f6821f] text-black text-[9px] sm:text-[12px] font-bold rounded-full tracking-wider uppercase'>
+                Fake Data
               </span>
             </div>
           )}

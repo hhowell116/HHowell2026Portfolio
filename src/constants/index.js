@@ -352,6 +352,7 @@ const projects = [
   },
   {
     name: "RCO Metrics Dashboard",
+    demoData: "Every number, order and account in these screenshots and the live demo is made up. No real company data is shown.",
     description:
       "Full-stack operations dashboard pulling live data from Shopify API via Cloudflare Worker backend. 12 dashboards covering sales, fulfillment, shipping, and international orders across retail and wholesale stores.",
     detailedDescription:

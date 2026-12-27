@@ -77,6 +77,12 @@ const ProjectModal = ({ project, onClose }) => {
           <div className="p-6">
             <h2 className="text-white font-bold text-[28px]">{project.name}</h2>
 
+            {project.demoData && (
+              <p className="mt-3 px-4 py-3 rounded-xl border border-[#f6821f]/60 bg-[#f6821f]/10 text-white text-[14px] leading-[22px]">
+                <strong className="text-[#f6821f]">Fake data.</strong> {project.demoData}
+              </p>
+            )}
+
             <p className="mt-3 text-secondary text-[15px] leading-[26px] whitespace-pre-line">
               {project.detailedDescription || project.description}
             </p>
