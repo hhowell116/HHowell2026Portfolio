@@ -47,11 +47,10 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        Computer Science graduate from Texas A&M University-Texarkana with a focus on data engineering
-        and analytics. I design and build data pipelines that pull from live APIs, cache and transform
-        operational data, and power real-time dashboards used daily by leadership. From Shopify order
-        pipelines processed through Cloudflare Workers to automated ETL jobs that backfill historical
-        datasets, I turn raw business data into the metrics that drive decisions.
+        I'm a software developer with a Computer Science degree from Texas A&M University-Texarkana. At
+        Rowe Casa Organics I build the software the business runs on: a Kotlin app for the warehouse
+        scanners, dashboards that leadership checks daily, and the data pipelines behind them. I like
+        working next to the people who use what I build, from the picking floor to the front office.
       </motion.p>
 
       <div className='mt-10 sm:mt-20 flex flex-wrap gap-3 sm:gap-10'>

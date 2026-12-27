@@ -20,8 +20,8 @@ const Hero = () => {
             Hi, I'm <span className='text-[#915EFF]'>Hayden</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            Aspiring Data Engineer building automation <br className='sm:block hidden' />
-            tools and internal platforms
+            Software developer building warehouse, <br className='sm:block hidden' />
+            data and AI tools that teams use daily
           </p>
         </div>
       </div>

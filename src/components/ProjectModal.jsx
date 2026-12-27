@@ -140,7 +140,7 @@ const ProjectModal = ({ project, onClose }) => {
           {/* Screenshots — vertical stacked with captions */}
           {project.images && project.images.length > 0 && (
             <div className="px-6 pb-6 flex flex-col gap-5">
-              <h3 className="text-white font-semibold text-[16px]">Screenshots</h3>
+              <h3 className="text-white font-semibold text-[16px]">{project.galleryTitle || "Screenshots"}</h3>
               {project.images.map((item, i) => {
                 const src = item.src || item;
                 const caption = item.caption || null;

@@ -59,6 +59,10 @@ import {
   orbitai4,
   orbitai5,
   expensetrackerpic1,
+  wmscover,
+  wmsarchitecture,
+  hqoscover,
+  gifwidgetcover,
   python,
   sqlicon,
 } from "../assets";
@@ -89,11 +93,11 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Data Pipelines & ETL",
+    title: "Warehouse & ERP Software",
     icon: backend,
   },
   {
-    title: "Real-Time Dashboards",
+    title: "Data Pipelines & Dashboards",
     icon: creator,
   },
   {
@@ -101,7 +105,7 @@ const services = [
     icon: web,
   },
   {
-    title: "AI & Automation",
+    title: "Mobile & Desktop Apps",
     icon: mobile,
   },
 ];
@@ -167,6 +171,7 @@ const experiences = [
     iconBg: "#E6DEDD",
     date: "Aug 2025 - Present",
     points: [
+      "Top contributor on a three-developer team building a Kotlin warehouse scanner app that replaces the ERP vendor's stock app on Honeywell handhelds. Designed and built batch picking, which combines many orders into one walk and sorts them into cart bins.",
       "Architected Orbit AI, a self-hosted multi-tenant Claude Code platform our IT team uses to collaborate on projects, with per-user isolation and automatic file locking.",
       "Built a 12-dashboard Shopify analytics platform with a Cloudflare Worker backend, KV caching, and automated ETL. Now one of the primary metrics resources for C-Suite leadership.",
       "Built cron-based data pipelines that fetch, transform, and cache order/fulfillment/shipping data every 6 hours with 30-minute incremental refreshes and nightly historical backfills.",
@@ -245,6 +250,34 @@ const testimonials = [
 
 const projects = [
   {
+    name: "Warehouse Management Scanner App",
+    description:
+      "Native Android app for warehouse scanners, built to replace the ERP vendor's stock app. I designed and built batch picking, which combines many orders into one walk and sorts them into cart bins.",
+    detailedDescription:
+      "A Kotlin and Jetpack Compose app for Honeywell handheld scanners at Rowe Casa Organics. The ERP stays in place. This is a new front end for the people picking, reserving, moving and shipping stock.\n\nI am the most active contributor on a team of three developers. I own batch picking and order reservation, and I also work on order audit, inventory lookup, lot status and performance.\n\nKey highlights:\n\n• Batch picking, designed from scratch because the ERP had no equivalent. A picker scans several sales orders, the app totals the items they share, and the picker collects everything in one walk.\n\n• Pick, then sort. At the cart, the app gives each order its own bin and tells the picker what goes where. Extra carts are supported when a batch outgrows the first one.\n\n• Built for real floor conditions. Scans are handled locally first, slow ERP calls run in order behind a watchdog, and an interrupted batch can be picked back up.\n\n• Clear answers for the operator. Short stock, locked orders and wrong scans produce a plain message about that order without losing the rest of the batch.\n\n• Tested without hardware. Each task's logic is plain Kotlin that runs against a scripted ERP connection, backed by automated walks through the app's screens.\n\n• Safe by default. The app starts in the test environment, marks production clearly, and refuses to connect if the server does not match the environment selected.",
+    dataIntegration:
+      "Scanner input: a Honeywell adapter feeds a scan queue that decodes GS1 barcodes into part, lot and quantity.\n\nLogic: one controller per warehouse task, kept separate from the Android UI so it can be unit tested.\n\nERP: a typed protocol client reads orders, lots and stock from DEACOM and posts reservations back to it.\n\nRelease: GitHub Actions builds, tests and signs the app, and Microsoft Intune delivers it to the scanners.",
+    tags: [
+      { name: "kotlin", color: "blue-text-gradient" },
+      { name: "android", color: "green-text-gradient" },
+      { name: "erp-integration", color: "pink-text-gradient" },
+    ],
+    techStack: [
+      "Kotlin", "Jetpack Compose", "Android 13", "Gradle (multi-module)",
+      "Honeywell CT45 / CT47", "GS1 Barcodes", "DEACOM ERP",
+      "Maestro UI Tests", "GitHub Actions", "Microsoft Intune",
+    ],
+    image: wmscover,
+    galleryTitle: "Illustrations",
+    images: [
+      { src: wmscover, caption: "Batch picking: one walk for many orders, then one cart bin per order. Drawn with sample data." },
+      { src: wmsarchitecture, caption: "Architecture and release path" },
+    ],
+    source_code_link: "",
+    videoUrl: "",
+    liveDemo: "",
+  },
+  {
     name: "Forecasting Solution",
     description:
       "Custom demand forecasting solution with Azure SQL, ML-powered predictions via Nixtla, and multi-channel data integration. In progress.",
@@ -280,7 +313,7 @@ const projects = [
   {
     name: "Orbit AI",
     description:
-      "Multi-tenant AI coding platform for teams — browser-based Claude Code terminal, real-time file locks, activity feeds, and team rule syncing. Self-hosted on a VM behind a Cloudflare tunnel at orbitai.work.",
+      "Multi-tenant AI coding platform for teams — browser-based Claude Code terminal, real-time file locks, activity feeds, and team rule syncing. Self-hosted on a VM behind a Cloudflare tunnel.",
     detailedDescription:
       "A team-based AI coding platform built so entire IT teams can collaborate inside a shared Claude Code environment without installing anything locally. Teams sign up, invite members, create projects (git clone, zip upload, or blank), and work together with Claude AI through a browser.\n\nKey highlights:\n\n• Browser-based terminal — xterm.js in the browser connects over WebSocket to a broker on the VM, which spawns a per-user PTY running Claude Code. Each user gets their own `CLAUDE_CONFIG_DIR` and OAuth token injected into the PTY env. No desktop install required.\n\n• Automatic file locking — when a user opens a project terminal, the broker starts an fs.watch on the project directory. Any file edit auto-locks the file for that user, broadcast via SSE so the entire team sees who's editing what in real-time. Locks release when all of a user's tabs disconnect.\n\n• Team + project rules synced to CLAUDE.md — rules are stored as JSON rule blocks in SQLite, then rules-sync.ts writes a combined CLAUDE.md into each project root so Claude Code picks them up automatically on startup.\n\n• Per-user AES-256-GCM encryption — Claude tokens and GitHub PATs are encrypted with keys derived via HMAC-SHA256(masterSecret, userId). Master key lives at ~/.config/orbit-ai/.mk with 0600 perms, scrubbed from PTY child environments so users with shell access can't extract it.\n\n• Real-time collaboration — SSE broadcast system pushes activity events (file edits, bash runs, session creates), lock changes, and presence updates to all connected clients. 30s heartbeat keeps the feed live.\n\n• Self-healing infrastructure — systemd user units (broker, tunnel, auto-deploy, watchdog) with `Restart=always`, `StartLimitIntervalSec=0`. Watchdog polls orbitai.work every 60s and restarts the tunnel or broker on failure. Cloudflare tunnel uses HTTP/2 over TCP/443 to survive QUIC/UDP drops through the VM's Hyper-V switch.\n\n• Auto-deploy from GitHub — auto-deploy.sh polls the repo every 60s, pulls on new commits, rebuilds the dashboard, and restarts the broker. Push to main = live in under a minute.\n\n• Optional Tauri v2 desktop app — CI builds native binaries on every tag push for users who prefer a native window over the browser.",
     dataIntegration:
@@ -309,7 +342,7 @@ const projects = [
     source_code_link: "https://github.com/hhowell116/orbit-ai",
     videoUrl: "",
     liveDemoLabel: "Visit Site",
-    liveDemo: "https://orbitai.work",
+    liveDemo: "",
   },
   {
     name: "RCO Metrics Dashboard",
@@ -342,6 +375,24 @@ const projects = [
     source_code_link: "https://github.com/hhowell116/Demo-RCO-Metrics-Dashboard",
     videoUrl: "",
     liveDemo: "https://hhowell116.github.io/Demo-RCO-Metrics-Dashboard/",
+  },
+  {
+    name: "HQ OS",
+    description:
+      "Windows desktop command center that brings projects, to-do lists, Claude Code chats and live AI agents into one window.",
+    detailedDescription:
+      "An Electron desktop app I built to run all of my projects from one place.\n\nKey highlights:\n\n• A Claude Code console for each project, with its own conversation history and working folder.\n\n• Live view of working AI agents, including the step each one is on and the files in play.\n\n• To-do lists stored as plain Markdown. Checking off a task updates the project's own note.\n\n• Local speech: replies can be read aloud, and voice input is transcribed on the PC.\n\n• Every push to main builds, tests and publishes a new installer through GitHub Actions.",
+    tags: [
+      { name: "electron", color: "blue-text-gradient" },
+      { name: "ai-agents", color: "green-text-gradient" },
+      { name: "desktop", color: "pink-text-gradient" },
+    ],
+    techStack: ["Electron", "JavaScript", "Node.js", "Claude Code", "Whisper", "Kokoro TTS", "GitHub Actions"],
+    image: hqoscover,
+    galleryTitle: "Illustration",
+    source_code_link: "https://github.com/hhowell116/HQ-OS-Application",
+    videoUrl: "",
+    liveDemo: "",
   },
   {
     name: "DEACOM ERP Rollout",
@@ -438,6 +489,24 @@ const projects = [
     liveDemo: "",
   },
   {
+    name: "GIF Widget for iOS",
+    description:
+      "Open-source iOS app whose Home Screen widgets loop animated GIFs, working around WidgetKit's static snapshots.",
+    detailedDescription:
+      "iOS draws widgets as still snapshots, so ordinary animation does not run on the Home Screen. This app loops GIFs there anyway.\n\nKey highlights:\n\n• Frames are stacked and masked by arcs of a slowly rotating circle, the same effect that moves the hands on Apple's Clock widget.\n\n• Frame size and count adapt to stay inside the widget's tight memory limit while keeping the full loop length.\n\n• GitHub Actions builds the app in the cloud, so it can be developed from a Windows PC.\n\nThe rotation effect comes from the open-source ClockHandKit library.",
+    tags: [
+      { name: "swift", color: "blue-text-gradient" },
+      { name: "ios", color: "green-text-gradient" },
+      { name: "widgetkit", color: "pink-text-gradient" },
+    ],
+    techStack: ["Swift", "SwiftUI", "WidgetKit", "ImageIO", "GitHub Actions"],
+    image: gifwidgetcover,
+    galleryTitle: "Illustration",
+    source_code_link: "https://github.com/hhowell116/gif-widget",
+    videoUrl: "",
+    liveDemo: "",
+  },
+  {
     name: "CMYK Color Analyzer",
     description:
       "React-based image color analysis tool. Upload an image via drag-and-drop to extract CMYK composition with pie charts, a top-50 color frequency grid, and individual channel isolation previews.",
@@ -528,7 +597,7 @@ const projects = [
     ],
     image: portfoliopic1,
     hideVideo: true,
-    source_code_link: "https://github.com/hhowell116/3D-Portfolio-Site",
+    source_code_link: "https://github.com/hhowell116/HHowell2026Portfolio",
     videoUrl: "",
     liveDemo: "",
   },

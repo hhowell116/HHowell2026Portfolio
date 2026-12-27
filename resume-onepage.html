@@ -193,7 +193,7 @@
   <div class="header">
     <div class="header-left">
       <h1>Hayden Howell</h1>
-      <div class="title">Aspiring Data Engineer</div>
+      <div class="title">Software Developer</div>
     </div>
     <div class="header-right">
       hhowell403@gmail.com<br>
@@ -214,7 +214,9 @@
       </div>
       <div class="entry-subtitle">Rowe Casa Organics &nbsp;·&nbsp; Hooks, TX</div>
       <ul>
-        <li>Architected <strong>Orbit AI</strong>, a self-hosted multi-tenant Claude Code platform with per-user PTY isolation, automatic file locking, and AES-256-GCM token encryption. Deployed at orbitai.work behind a Cloudflare tunnel.</li>
+        <li>Top contributor on a three-developer team building a <strong>Kotlin warehouse scanner app</strong> that replaces the ERP vendor's stock app on Honeywell handhelds; releases ship to the scanners through GitHub Actions and Intune.</li>
+        <li>Designed and built <strong>batch picking</strong>, a workflow the ERP lacked: combines many sales orders into one walk, sorts items into cart bins by order, and reserves stock in DEACOM.</li>
+        <li>Architected <strong>Orbit AI</strong>, a self-hosted multi-tenant Claude Code platform with per-user isolation, automatic file locking, and encrypted tokens.</li>
         <li>Built a <strong>12-dashboard analytics platform</strong> over a Cloudflare Worker API backend with KV caching and cron-based ETL pulling live data from two Shopify stores; now a primary metrics resource for C-Suite leadership.</li>
         <li>Architecting a <strong>demand forecasting platform</strong> on Azure Data Factory, Azure SQL, and the Nixtla ML stack (StatsForecast, LightGBM, HierarchicalForecast) with multi-channel integration from Shopify, Amazon SP-API, and DEACOM ERP.</li>
         <li><strong>Google Workspace → Microsoft 365 migration</strong> for the entire org with Active Directory provisioning, Exchange Online, Entra ID, and conditional access policies.</li>
@@ -232,7 +234,6 @@
       <ul>
         <li>Queried and validated healthcare datasets in SQL and Excel in support of Michigan's statewide health information exchange.</li>
         <li>Acted as liaison between MiHIN and healthcare organizations to facilitate secure data exchange via destination strings; onboarded and decommissioned organizations through Jira and HubSpot.</li>
-        <li>Collected and analyzed data for Root Cause Analysis (RCA) requests to resolve internal data integrity issues.</li>
       </ul>
     </div>
   </div>
@@ -242,25 +243,20 @@
     <div class="section-title">Selected Projects <a class="section-link" href="https://hayden-howell-portfolio.web.app">hayden-howell-portfolio.web.app</a></div>
 
     <div class="project-entry">
+      <span class="project-name">Warehouse Scanner App:</span> <span class="project-desc">Native Android front end for DEACOM ERP covering picking, reserving, moving and shipping. Multi-module design with GS1 barcode parsing, a typed ERP client, and task logic tested without hardware.</span>
+      <span class="project-tech">Kotlin, Jetpack Compose, Honeywell CT45/CT47, Gradle, Maestro, GitHub Actions, Intune</span>
+    </div>
+
+    <div class="project-entry">
       <span class="project-name">Orbit AI:</span> <span class="project-desc">Multi-tenant team-based AI coding platform with browser xterm.js terminals, per-user PTY isolation, automatic file locking, real-time SSE activity, and team rules synced to CLAUDE.md.</span>
       <span class="project-tech">Bun, Hono, SQLite, React 19, xterm.js, node-pty, Cloudflare Tunnel, Firebase Auth, AES-256-GCM, Tauri v2</span>
-    </div>
-
-    <div class="project-entry">
-      <span class="project-name">Forecasting Platform (in progress):</span> <span class="project-desc">Custom demand forecasting solution replacing manual spreadsheets with an automated ML pipeline. Tiered approach: StatsForecast baselines, LightGBM for top SKUs, HierarchicalForecast for multi-channel reconciliation.</span>
-      <span class="project-tech">Azure Data Factory, Azure SQL, Azure Functions, Python, Nixtla, LightGBM, Power BI</span>
-    </div>
-
-    <div class="project-entry">
-      <span class="project-name">Operations Analytics Dashboard:</span> <span class="project-desc">12-dashboard platform on a Cloudflare Worker API backend with KV caching, cursor-based pagination, and cron ETL processing live data from two Shopify stores.</span>
-      <span class="project-tech">JavaScript, Cloudflare Workers/KV, Shopify REST API, Chart.js, Firebase, Python</span>
     </div>
   </div>
 
   <!-- Skills -->
   <div class="section">
     <div class="section-title">Technical Skills</div>
-    <div class="skill-row"><span class="skill-label">Languages:</span> <span class="skill-items">Python, SQL, JavaScript, TypeScript, HTML, CSS</span></div>
+    <div class="skill-row"><span class="skill-label">Languages:</span> <span class="skill-items">Kotlin, Python, SQL, JavaScript, TypeScript, HTML, CSS</span></div>
     <div class="skill-row"><span class="skill-label">Data &amp; Cloud:</span> <span class="skill-items">Azure (Data Factory, SQL, Functions, Key Vault), Cloudflare (Workers, KV, Tunnel), Firebase / Firestore, Bun, Hono, Node.js, SQLite, ETL Pipelines, Cron Scheduling, API Integration, Power BI, Pandas</span></div>
     <div class="skill-row"><span class="skill-label">AI &amp; Security:</span> <span class="skill-items">Claude Code CLI, Anthropic API, Prompt Caching, Multi-Agent Orchestration, AES-256-GCM, JWT (jose), HMAC Key Derivation, Firebase OAuth</span></div>
     <div class="skill-row"><span class="skill-label">Infrastructure:</span> <span class="skill-items">Microsoft 365, Active Directory, Entra ID, Intune MDM, UniFi, ThreatLocker, SuperOps RMM, DEACOM ERP, systemd, Docker, GitHub Actions</span></div>
