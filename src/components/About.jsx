@@ -48,8 +48,9 @@ const About = () => {
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
         I'm a software developer with a Computer Science degree from Texas A&M University-Texarkana. At
-        Rowe Casa Organics I build the software the business runs on: a Kotlin app for the warehouse
-        scanners, dashboards that leadership checks daily, and the data pipelines behind them. I like
+        Rowe Casa Organics I build around the company's ERP: a custom warehouse management app that reads
+        and posts to it in real time, API integrations and ETL pipelines, and the dashboards leadership
+        checks daily. I also helped roll the ERP out across every department. I like
         working next to the people who use what I build, from the picking floor to the front office.
       </motion.p>
 

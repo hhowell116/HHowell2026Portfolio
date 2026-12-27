@@ -60,6 +60,8 @@ import {
   orbitai5,
   expensetrackerpic1,
   wmscover,
+  wmsbatch,
+  wmsmore,
   wmsarchitecture,
   hqoscover,
   gifwidgetcover,
@@ -93,7 +95,7 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Warehouse & ERP Software",
+    title: "ERP Integration & Warehouse Systems",
     icon: backend,
   },
   {
@@ -101,7 +103,7 @@ const services = [
     icon: creator,
   },
   {
-    title: "AI Platforms & Developer Tools",
+    title: "AI & Business Process Automation",
     icon: web,
   },
   {
@@ -268,9 +270,10 @@ const projects = [
       "JUnit", "GitHub Actions", "Microsoft Intune",
     ],
     image: wmscover,
-    galleryTitle: "Illustrations",
+    galleryTitle: "Screenshots",
     images: [
-      { src: wmscover, caption: "Batch picking: one walk for many orders, then one cart bin per order. Drawn with sample data." },
+      { src: wmsbatch, caption: "Sales order batch picking, from scanning the orders to reserving them in the ERP. The app's real screens with sample data." },
+      { src: wmsmore, caption: "Main menu, sales tasks and job batch picking for production. Sample data." },
       { src: wmsarchitecture, caption: "Architecture and release path" },
     ],
     source_code_link: "",

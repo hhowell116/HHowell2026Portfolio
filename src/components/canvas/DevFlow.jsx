@@ -5,11 +5,12 @@ import AnimatedBeam from "./AnimatedBeam";
 
 /* Each scene types one command, ticks its steps off, then lights the thing it updated. */
 const SCENES = [
+  { command: "erp reserve --batch", steps: ["Orders validated", "Stock reserved", "Posted to ERP"], stages: ["Validate", "Reserve", "Post"], color: "#e879f9" },
   { command: "git push origin main", steps: ["Tests passed", "App built and signed", "Sent to scanners"], stages: ["Test", "Build", "Ship"], color: "#96BF48" },
   { command: "run sync --nightly", steps: ["Orders pulled", "Data checked", "Dashboards updated"], stages: ["Pull", "Check", "Load"], color: "#38bdf8" },
   { command: "agent start code-review", steps: ["Changes read", "Issues flagged", "Report ready"], stages: ["Read", "Review", "Report"], color: "#f6821f" },
 ];
-const OUTPUTS = ["Warehouse App", "Dashboards", "AI Agents"];
+const OUTPUTS = ["ERP System", "Warehouse App", "Dashboards", "AI Agents"];
 
 const TYPE_MS = 55;
 const STEP_MS = 750;
@@ -27,7 +28,8 @@ const DevFlow = () => {
   const out0 = useRef(null);
   const out1 = useRef(null);
   const out2 = useRef(null);
-  const outRefs = [out0, out1, out2];
+  const out3 = useRef(null);
+  const outRefs = [out0, out1, out2, out3];
 
   const { command, steps, stages, color } = SCENES[scene];
   const shownTyped = reduced ? command.length : typed;
@@ -106,7 +108,7 @@ const DevFlow = () => {
       </div>
 
       {/* What it updates */}
-      <div aria-hidden='true' className='relative z-10 hidden flex-col gap-8 md:flex'>
+      <div aria-hidden='true' className='relative z-10 hidden flex-col gap-4 md:flex'>
         {OUTPUTS.map((name, i) => {
           const lit = reduced || (finished && i === scene);
           const c = SCENES[i].color;
@@ -114,7 +116,7 @@ const DevFlow = () => {
             <div
               key={name}
               ref={outRefs[i]}
-              className='w-[170px] rounded-xl border bg-[#0b0920]/95 px-4 py-4 text-center text-[15px] font-medium transition-all duration-500'
+              className='w-[170px] rounded-xl border bg-[#0b0920]/95 px-4 py-3 text-center text-[15px] font-medium transition-all duration-500'
               style={{ borderColor: lit ? c : "#ffffff1a", color: lit ? "#fff" : "#aaa6c3", boxShadow: lit ? `0 0 28px ${c}66` : "none" }}
             >
               {name}

@@ -69,7 +69,9 @@ import python from "./pythonpng.png";
 import sqlicon from "./sqlnewicon.png";
 import rcologo from "./logo.png";
 import mihinlogo from "./MiHIN-logo_transparent.27b236df08bd8ef289a6770dd5c1366ee9f2cf09.png";
-import wmscover from "./wms-cover.svg";
+import wmscover from "./wms-shots-cover.jpg";
+import wmsbatch from "./wms-shots-batch.jpg";
+import wmsmore from "./wms-shots-more.jpg";
 import wmsarchitecture from "./wms-architecture.svg";
 import hqoscover from "./hqos-cover.svg";
 import gifwidgetcover from "./gifwidget-cover.svg";
@@ -141,6 +143,8 @@ export {
   orbitai5,
   expensetrackerpic1,
   wmscover,
+  wmsbatch,
+  wmsmore,
   wmsarchitecture,
   hqoscover,
   gifwidgetcover,
