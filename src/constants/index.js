@@ -25,20 +25,12 @@ import {
   kpipic3,
   kpipic4,
   kpipic5,
-  hradminpic1,
-  hradminpic2,
-  hradminpic3,
-  hradminpic4,
-  hradmincover,
   ithelpsitepic1,
   ithelpsitepic2,
   ithelpsitepic3,
   ithelpsitepic4,
   mileagetrackerpic1,
-  shippingleaderboardpic1,
   cmykcoloranyluzer,
-  deacom,
-  googletomicrosoft,
   portfoliopic1,
   rcologo,
   mihinlogo,
@@ -67,6 +59,9 @@ import {
   hqoshq,
   hqostower,
   hqosfloor,
+  turnfoldcover,
+  turnfoldphone,
+  turnfoldduo,
   gifwidgetcover,
   python,
   sqlicon,
@@ -407,45 +402,24 @@ const projects = [
     liveDemo: "",
   },
   {
-    name: "DEACOM ERP Rollout",
+    name: "Turnfold",
     description:
-      "Supported the company-wide implementation of DEACOM ERP, configuring workflows, training departments, and integrating warehouse scanners via Intune.",
+      "Bible reading app with pages that turn like paper. Pick any verse and ask Claude about it, take notes, and reread chapters offline, on a phone or an unfolded foldable.",
     detailedDescription:
-      "Company-wide ERP implementation touching every department — from fulfillment and production to accounting and customer service.\n\nKey highlights:\n\n• Replaced legacy systems with DEACOM ERP as the unified platform for manufacturing, inventory, shipping, and accounting.\n\n• Configured department-specific workflows, mapping existing business processes into the ERP and adapting configurations to match how each team operates.\n\n• Deployed Intune-managed warehouse barcode scanners integrated directly with DEACOM for real-time inventory tracking on the production and shipping floor.\n\n• Trained department leads and end users with hands-on support during the transition to minimize disruption to daily operations.\n\n• Handled device provisioning, MDM policies, and ongoing scanner troubleshooting to keep warehouse operations running smoothly.",
+      "A Bible reading app I built and use on my own iPhone. It runs as a web app added to the Home Screen, so there is nothing to install from a store.\n\nKey highlights:\n\n• Pages that turn like paper. Drag a corner and the page folds under your finger with the next one showing beneath. I built it without a page-turn library.\n\n• Ask Claude. Pick verses or single words and ask a question. Answers stream in and can be saved as notes. The AI key stays on the server, behind sign-in, usage limits and a spending stop.\n\n• Fits the screen. One page on a phone, two facing pages on an unfolded foldable, or whole chapters that scroll.\n\n• Keeps working offline. Three complete translations are built in, and every chapter you open is kept on the device. Your place, highlights, notes and chapters read are saved on the device first, then synced to a private account.\n\n• Respects licensing. A licensed translation is available after sign-in, and its text is never sent to the AI.\n\n• Fast search. Type a reference like \"jn 3 16\" or any words.",
+    dataIntegration:
+      "Reader: plain JavaScript with a service worker for offline use.\n\nBackend: Firebase Cloud Functions call Claude and a licensed Bible API, so no keys reach the device.\n\nSync: Firestore, where each person can only read and write their own data.\n\nChecks: automated tests cover the Bible data and the backend, and browser checks run through the app's screens.",
     tags: [
-      { name: "erp", color: "blue-text-gradient" },
-      { name: "intune", color: "green-text-gradient" },
-      { name: "infrastructure", color: "pink-text-gradient" },
+      { name: "web-app", color: "blue-text-gradient" },
+      { name: "ai", color: "green-text-gradient" },
+      { name: "firebase", color: "pink-text-gradient" },
     ],
-    techStack: [
-      "DEACOM ERP", "Microsoft Intune", "MDM", "Active Directory",
-      "Barcode Scanners", "Workflow Configuration", "User Training",
-      "Device Provisioning", "IT Infrastructure",
+    techStack: ["JavaScript", "PWA", "Service Worker", "Firebase Cloud Functions", "Firestore", "Google Sign-In", "Claude API", "SQLite", "Node.js"],
+    image: turnfoldcover,
+    images: [
+      { src: turnfoldphone, caption: "Home, page turn, verse selection and Ask Claude. The answer shown is a sample." },
+      { src: turnfoldduo, caption: "On an unfolded foldable: two facing pages, or the passage beside Ask Claude." },
     ],
-    image: deacom,
-    hideVideo: true,
-    source_code_link: "",
-    videoUrl: "",
-    liveDemo: "",
-  },
-  {
-    name: "Google to Microsoft 365 Migration",
-    description:
-      "Company-wide migration from Google Workspace to Microsoft 365 with Active Directory provisioning and email migration.",
-    detailedDescription:
-      "Full company migration affecting every employee — email, calendar, file storage, and collaboration tools transitioned from Google to Microsoft.\n\nKey highlights:\n\n• Migrated all Google email, contacts, and calendar data to Exchange Online with minimal downtime.\n\n• Set up Active Directory-based user provisioning — new employees automatically get correct M365 licenses, email, and security groups based on role and department.\n\n• Configured the full M365 environment: Exchange Online, SharePoint, OneDrive, Microsoft Teams, and Entra ID (Azure AD) for identity management.\n\n• Implemented conditional access policies, MFA enforcement, and security defaults for compliance.\n\n• Coordinated with department leads to ensure business continuity throughout the transition. Post-migration, managed ongoing license optimization, security monitoring, and end-user support.",
-    tags: [
-      { name: "microsoft-365", color: "blue-text-gradient" },
-      { name: "active-directory", color: "green-text-gradient" },
-      { name: "cloud-migration", color: "pink-text-gradient" },
-    ],
-    techStack: [
-      "Microsoft 365", "Exchange Online", "Active Directory", "Entra ID (Azure AD)",
-      "SharePoint", "OneDrive", "Microsoft Teams", "Intune",
-      "Conditional Access", "MFA", "License Management", "Email Migration",
-    ],
-    image: googletomicrosoft,
-    hideVideo: true,
     source_code_link: "",
     videoUrl: "",
     liveDemo: "",
@@ -477,28 +451,6 @@ const projects = [
     source_code_link: "https://github.com/hhowell116/Demo-RCO-Help-Site",
     videoUrl: "",
     liveDemo: "https://hhowell116.github.io/Demo-RCO-Help-Site/",
-  },
-  {
-    name: "Shipping Department Leaderboards",
-    description:
-      "Daily shipping leaderboard displayed on warehouse TVs, ranking employees by fulfillment performance with auto-scrolling and medal icons.",
-    detailedDescription:
-      "Displayed on TVs across the shipping department all day for the entire team to watch — also embedded as a tab in the RCO Metrics Dashboard for leadership visibility.\n\nKey highlights:\n\n• Ranks warehouse employees by fulfillment performance, segmented into Full-Time, Part-Time, and Wholesale categories.\n\n• Gold, silver, and bronze medal icons for top performers. Auto-scrolls so everyone can see their position without touching the screen.\n\n• Data sourced from Google Sheets CSV pulling from ShipStation API — Google Sheets used because BambooHR API doesn't expose full-time vs part-time status needed for categories.\n\n• Optimized for large-screen readability on wall-mounted displays with high-contrast colors and oversized text.",
-    dataIntegration:
-      "Data Source: ShipStation API → Google Sheets (published CSV).\n\nThe leaderboard pulls from a Google Sheet that auto-refreshes throughout the day with shipping metrics from ShipStation. A Google Sheets CSV approach was used because the BambooHR API does not expose full-time vs part-time employment status, which is required for segmenting the leaderboard categories.\n\nThis leaderboard is also embedded as a tab within the RCO Metrics Dashboard, giving C-Suite visibility into daily shipping performance alongside all other operational metrics.",
-    tags: [
-      { name: "html", color: "blue-text-gradient" },
-      { name: "css-grid", color: "green-text-gradient" },
-      { name: "google-sheets", color: "pink-text-gradient" },
-    ],
-    techStack: [
-      "HTML5", "CSS Grid", "JavaScript", "Google Sheets CSV",
-      "ShipStation API", "Auto-scroll Animation", "TV Display Optimization",
-    ],
-    image: shippingleaderboardpic1,
-    source_code_link: "https://github.com/hhowell116/shipstation-dashboard",
-    videoUrl: "",
-    liveDemo: "",
   },
   {
     name: "GIF Widget for iOS",
@@ -539,35 +491,6 @@ const projects = [
     videoUrl: "",
     liveDemoLabel: "Try It Out!",
     liveDemo: "https://hhowell116.github.io/CMYK-color-analyzer/",
-  },
-  {
-    name: "HR Admin Control Panel",
-    description:
-      "Firebase-hosted admin dashboard for the HR team to manage employee recognition content, internal TV displays, and HR workflows with Firebase Authentication and Firestore backend.",
-    detailedDescription:
-      "Used daily by the head of HR and HR team. Display slideshows run on every TV in the facility, celebrating employees and making them feel valued in front of the entire company.\n\nKey highlights:\n\n• Monorepo with 3 packages: admin panel, Airtame-connected TV display app, and shared component library.\n\n• Birthday and anniversary slides auto-generated from employee data with personalized photos, names, and unique celebratory messages (10 rotating birthday messages, tenure-based anniversary flair).\n\n• Monthly \"Rockstar\" spotlights — recognized employees displayed on every TV with their photo and a quote from leadership.\n\n• Real-time Firestore syncing — admin edits appear on display screens instantly via onSnapshot listeners.\n\n• Role-based access control (IT Admin, HR, C-Suite). Firebase Cloud Functions for user role provisioning and data seeding.\n\n• Configurable display settings: rotation speed, transition duration, progress bar, and dot navigation. Multi-site Firebase Hosting for separate admin and display deployments.",
-    tags: [
-      { name: "javascript", color: "blue-text-gradient" },
-      { name: "firebase", color: "green-text-gradient" },
-      { name: "firestore", color: "pink-text-gradient" },
-    ],
-    dataIntegration:
-      "Data Flow: Admin panel → Cloud Firestore (real-time) → Display app (Airtame TVs).\n\nEmployee data, campaign entries, and display configuration are stored in Firestore with real-time listeners. When HR updates a birthday, anniversary, or rockstar slide in the admin panel, the change appears on every TV display instantly via Firestore onSnapshot. Firebase Cloud Functions handle user role provisioning and data seeding.",
-    techStack: [
-      "React 18", "TypeScript", "Vite", "Tailwind CSS",
-      "Firebase Authentication", "Cloud Firestore", "Firebase Cloud Functions",
-      "Firebase Hosting (Multi-site)", "RBAC", "npm Workspaces (Monorepo)",
-    ],
-    image: hradmincover,
-    images: [
-      { src: hradminpic2, caption: "View Displays — Preview and launch Airtame-connected TV displays with Rockstar recognition" },
-      { src: hradminpic1, caption: "IT Overview — Data completeness, role access matrix, and mapping tool" },
-      { src: hradminpic4, caption: "Campaigns — Birthday, anniversary, and rockstar recognition campaign management" },
-      { src: hradminpic3, caption: "Display Settings — Configure rotation speed, transitions, and navigation controls" },
-    ],
-    source_code_link: "https://github.com/hhowell116/Demo-HR-Admin-Control-Panel",
-    videoUrl: "",
-    liveDemo: "https://hhowell116.github.io/Demo-HR-Admin-Control-Panel/",
   },
   {
     name: "Mileage Tracker",

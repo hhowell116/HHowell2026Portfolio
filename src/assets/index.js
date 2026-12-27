@@ -32,11 +32,6 @@ import kpipic3 from "./kpipic3.png";
 import kpipic4 from "./kpipic4.png";
 import kpipic5 from "./kpipic5.png";
 
-import hradminpic1 from "./hradminpic1.png";
-import hradminpic2 from "./hradminpic2.png";
-import hradminpic3 from "./hradminpic3.png";
-import hradminpic4 from "./hradminpic4.png";
-import hradmincover from "./hradmincover.png";
 
 import ithelpsitepic1 from "./ithelpsitepic1.png";
 import ithelpsitepic2 from "./ithelpsitepic2.png";
@@ -44,10 +39,7 @@ import ithelpsitepic3 from "./ithelpsitepic3.png";
 import ithelpsitepic4 from "./ithelpsitepic4.png";
 
 import mileagetrackerpic1 from "./mileagetrackerpic1.png";
-import shippingleaderboardpic1 from "./shippingleaderboardpic1.png";
 import cmykcoloranyluzer from "./cmykcoloranyluzer.png";
-import deacom from "./deacom.png";
-import googletomicrosoft from "./googletomicrosoft.png";
 import portfoliopic1 from "./portfoliopic1.png";
 import forecastpic1 from "./forecastpic1.png";
 import forecast2 from "./forecast2.png";
@@ -77,6 +69,9 @@ import hqoshome from "./hqos-home.jpg";
 import hqoshq from "./hqos-hq.jpg";
 import hqostower from "./hqos-tower.jpg";
 import hqosfloor from "./hqos-floor.jpg";
+import turnfoldcover from "./turnfold-cover.jpg";
+import turnfoldphone from "./turnfold-phone.jpg";
+import turnfoldduo from "./turnfold-duo.jpg";
 import gifwidgetcover from "./gifwidget-cover.svg";
 import bhglogo from "./betterhomesnadgardens.png";
 
@@ -111,20 +106,12 @@ export {
   kpipic3,
   kpipic4,
   kpipic5,
-  hradminpic1,
-  hradminpic2,
-  hradminpic3,
-  hradminpic4,
-  hradmincover,
   ithelpsitepic1,
   ithelpsitepic2,
   ithelpsitepic3,
   ithelpsitepic4,
   mileagetrackerpic1,
-  shippingleaderboardpic1,
   cmykcoloranyluzer,
-  deacom,
-  googletomicrosoft,
   portfoliopic1,
   rcologo,
   mihinlogo,
@@ -153,6 +140,9 @@ export {
   hqoshq,
   hqostower,
   hqosfloor,
+  turnfoldcover,
+  turnfoldphone,
+  turnfoldduo,
   gifwidgetcover,
   python,
   sqlicon,
