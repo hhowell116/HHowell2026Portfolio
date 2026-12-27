@@ -6,7 +6,7 @@ import DevFlow from "./canvas/DevFlow";
 
 const Hero = () => {
   return (
-    <section className={`relative w-full h-[450px] sm:h-screen mx-auto overflow-visible`}>
+    <section className={`relative w-full h-[490px] sm:h-screen mx-auto overflow-visible`}>
       <div
         className={`absolute inset-0 top-[80px] sm:top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
       >
@@ -27,7 +27,7 @@ const Hero = () => {
       </div>
 
       {/* <ComputersCanvas /> */}
-      <div className='absolute left-0 right-0 top-[230px] bottom-0 sm:left-0 sm:right-0 sm:top-[180px] sm:bottom-[-80px]'>
+      <div className='absolute left-0 right-0 top-[300px] bottom-0 sm:left-0 sm:right-0 sm:top-[180px] sm:bottom-[-80px]'>
         <DevFlow />
       </div>
     </section>
