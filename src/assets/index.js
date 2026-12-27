@@ -73,7 +73,10 @@ import wmscover from "./wms-shots-cover.jpg";
 import wmsbatch from "./wms-shots-batch.jpg";
 import wmsmore from "./wms-shots-more.jpg";
 import wmsarchitecture from "./wms-architecture.svg";
-import hqoscover from "./hqos-cover.svg";
+import hqoshome from "./hqos-home.jpg";
+import hqoshq from "./hqos-hq.jpg";
+import hqostower from "./hqos-tower.jpg";
+import hqosfloor from "./hqos-floor.jpg";
 import gifwidgetcover from "./gifwidget-cover.svg";
 import bhglogo from "./betterhomesnadgardens.png";
 
@@ -146,7 +149,10 @@ export {
   wmsbatch,
   wmsmore,
   wmsarchitecture,
-  hqoscover,
+  hqoshome,
+  hqoshq,
+  hqostower,
+  hqosfloor,
   gifwidgetcover,
   python,
   sqlicon,
